@@ -27,6 +27,9 @@ export function airEpisodeCase(input) {
   try { url = new URL(input.source.url.trim()); } catch { throw new TypeError("source.url doit être une URL HTTP(S) valide"); }
   if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) throw new TypeError("source.url doit être une URL HTTP(S) sans identifiants");
   if (input.measurements !== undefined && !Array.isArray(input.measurements)) throw new TypeError("measurements doit être un tableau lorsqu’il est fourni");
+  if (input.measurements !== undefined && input.measurements.some(value => value === null || typeof value !== "object" || Array.isArray(value))) {
+    throw new TypeError("Objets de mesure requis / Measurement objects required / Se requieren objetos de medición");
+  }
   return { ...input, id: input.id.trim(), text: input.text.trim(), source: { ...input.source, url: url.href, date: date.toISOString() } };
 }
 export async function assessAirEpisode(input, provider) {
